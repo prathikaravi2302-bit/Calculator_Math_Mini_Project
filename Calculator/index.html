@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Numerical Methods Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Numerical Methods Calculator</h1>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('gauss')">Gauss Seidel</button>
+        <button class="tab-btn" onclick="openTab('trap')">Trapezoidal</button>
+        <button class="tab-btn" onclick="openTab('adams')">Adams-Bashforth</button>
+    </div>
+
+    <!-- GAUSS SEIDEL -->
+    <div id="gauss" class="tab-content active">
+        <h2>Gauss Seidel (2x2)</h2>
+
+        <div class="input-group">
+            <input id="a1" placeholder="a1">
+            <input id="b1" placeholder="b1">
+            <input id="c1" placeholder="c1">
+        </div>
+
+        <div class="input-group">
+            <input id="a2" placeholder="a2">
+            <input id="b2" placeholder="b2">
+            <input id="c2" placeholder="c2">
+        </div>
+
+        <input id="iterations" placeholder="Iterations">
+
+        <button onclick="gaussSeidel()">Calculate</button>
+        <div class="result" id="gsResult"></div>
+    </div>
+
+    <!-- TRAPEZOIDAL -->
+    <div id="trap" class="tab-content">
+        <h2>Trapezoidal Rule (f(x)=x²)</h2>
+
+        <input id="lower" placeholder="Lower limit">
+        <input id="upper" placeholder="Upper limit">
+        <input id="n" placeholder="Intervals">
+
+        <button onclick="trapezoidal()">Calculate</button>
+        <div class="result" id="trapResult"></div>
+    </div>
+
+    <!-- ADAMS -->
+    <div id="adams" class="tab-content">
+        <h2>Adams-Bashforth (dy/dx = x + y)</h2>
+
+        <input id="x0" placeholder="Initial x0">
+        <input id="y0" placeholder="Initial y0">
+        <input id="h" placeholder="Step size">
+        <input id="steps" placeholder="Steps">
+
+        <button onclick="adams()">Calculate</button>
+        <div class="result" id="adamsResult"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
